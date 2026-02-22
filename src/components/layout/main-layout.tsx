@@ -16,12 +16,6 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
   Bot,
   Camera,
   Siren,
@@ -121,14 +115,13 @@ export function MainLayout() {
   }, {} as Record<string, State[]>);
 
   const LocationGroup = ({ locations }: { locations: Record<string, State[]> }) => (
-    <Accordion type="multiple" defaultValue={Object.keys(locations)} className="w-full">
-      {Object.entries(locations).map(([letter, items]) => (
-        <AccordionItem value={letter} key={letter} className="border-none">
-          <AccordionTrigger className="px-2 py-1.5 text-xs font-semibold tracking-wider text-sidebar-foreground/80 uppercase hover:no-underline">
+    <>
+      {Object.entries(locations).sort(([a], [b]) => a.localeCompare(b)).map(([letter, items]) => (
+        <div key={letter}>
+          <div className="px-2 py-1.5 text-xs font-semibold tracking-wider text-sidebar-foreground/80 uppercase">
             {letter}
-          </AccordionTrigger>
-          <AccordionContent>
-            <SidebarMenu className="border-l border-sidebar-border ml-[9px] pl-3 py-1">
+          </div>
+          <SidebarMenu className="py-1 pl-2">
               {items.map((location) => (
                 <SidebarMenuItem key={location.code}>
                   <SidebarMenuButton
@@ -147,10 +140,9 @@ export function MainLayout() {
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
-          </AccordionContent>
-        </AccordionItem>
+        </div>
       ))}
-    </Accordion>
+    </>
   );
 
   const NavMenu = () => {
