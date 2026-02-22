@@ -46,7 +46,7 @@ import DashboardHome from "@/components/features/dashboard-home";
 import StatePage from "@/components/features/state-page";
 import { Button } from "../ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { State, states, unionTerritories } from "@/lib/states-data";
+import { State, allLocations } from "@/lib/states-data";
 
 type Feature =
   | "ai-assistant"
@@ -102,16 +102,7 @@ export function MainLayout() {
     return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} />;
   };
 
-  const groupedStates = states.reduce((acc, location) => {
-    const firstLetter = location.name.charAt(0).toUpperCase();
-    if (!acc[firstLetter]) {
-      acc[firstLetter] = [];
-    }
-    acc[firstLetter].push(location);
-    return acc;
-  }, {} as Record<string, State[]>);
-
-  const groupedUnionTerritories = unionTerritories.reduce((acc, location) => {
+  const groupedLocations = allLocations.reduce((acc, location) => {
     const firstLetter = location.name.charAt(0).toUpperCase();
     if (!acc[firstLetter]) {
       acc[firstLetter] = [];
@@ -129,7 +120,7 @@ export function MainLayout() {
           </AccordionTrigger>
           <AccordionContent className="pb-0">
             <SidebarMenu className="py-1 pl-4">
-                {items.map((location) => (
+                {items.sort((a, b) => a.name.localeCompare(b.name)).map((location) => (
                   <SidebarMenuItem key={location.code}>
                     <SidebarMenuButton
                       onClick={() => handleStateSelect(location)}
@@ -168,20 +159,13 @@ export function MainLayout() {
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
-      
-      <SidebarGroup className="p-0">
-        <SidebarGroupLabel className="p-2">States of India</SidebarGroupLabel>
-        <SidebarGroupContent className="px-0">
-          <LocationGroup locations={groupedStates} />
-        </SidebarGroupContent>
-      </SidebarGroup>
 
       <SidebarSeparator />
-
+      
       <SidebarGroup className="p-0">
-        <SidebarGroupLabel className="p-2">Union Territories</SidebarGroupLabel>
+        <SidebarGroupLabel className="p-2">Explore India (A-Z)</SidebarGroupLabel>
         <SidebarGroupContent className="px-0">
-          <LocationGroup locations={groupedUnionTerritories} />
+          <LocationGroup locations={groupedLocations} />
         </SidebarGroupContent>
       </SidebarGroup>
     </>
