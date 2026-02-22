@@ -23,6 +23,36 @@
       "description": "The iconic Taj Mahal in Agra.",
       "imageUrl": "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0YWolMjBtYWhhbHxlbnwwfHx8fDE3NzE3NzMxNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "taj mahal"
+    },
+    {
+      "id": "interactive-map",
+      "description": "A vector map of India.",
+      "imageUrl": "https://images.unsplash.com/photo-1621293292434-314983b4d4a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJbmRpYSUyMG1hcCUyMHZlY3RvcnxlbnwwfHx8fDE3NzE4NDU2NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "india map"
+    },
+    {
+      "id": "dest-taj-mahal",
+      "description": "Taj Mahal",
+      "imageUrl": "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0YWolMjBtYWhhbHxlbnwwfHx8fDE3NzE3NzMxNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "taj mahal"
+    },
+    {
+      "id": "dest-kerala",
+      "description": "Kerala Backwaters",
+      "imageUrl": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBiYWNrd2F0ZXJzfGVufDB8fHx8MTc3MTg0NTc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala backwaters"
+    },
+    {
+      "id": "dest-goa",
+      "description": "Goa Beach",
+      "imageUrl": "https://images.unsplash.com/photo-1590374504846-5233a18279b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnb2ElMjBiZWFjaHxlbnwwfHx8fDE3NzE4NDU4MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "goa beach"
+    },
+    {
+      "id": "dest-manali",
+      "description": "Manali Mountains",
+      "imageUrl": "https://images.unsplash.com/photo-1616190419143-3c5809516d00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW5hbGklMjBtb3VudGFpbnN8ZW58MHx8fHwxNzcxODQ1ODMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "manali mountains"
     }
   ]
 }

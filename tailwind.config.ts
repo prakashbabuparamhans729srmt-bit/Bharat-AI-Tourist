@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['Space Grotesk', 'sans-serif'],
+        body: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+        headline: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
