@@ -15,12 +15,6 @@ import {
   SidebarGroupContent,
 } from "@/components/ui/sidebar";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
   Bot,
   Camera,
   Siren,
@@ -129,40 +123,34 @@ export function MainLayout() {
       <SidebarGroup>
         <SidebarGroupLabel>States &amp; UTs</SidebarGroupLabel>
         <SidebarGroupContent>
-          <Accordion
-            type="multiple"
-            defaultValue={Object.keys(groupedLocations)}
-            className="w-full"
-          >
+        <div className="w-full">
             {Object.entries(groupedLocations).map(([letter, locations]) => (
-              <AccordionItem value={letter} key={letter} className="border-none">
-                <AccordionTrigger className="px-2 py-1 text-xs font-medium hover:no-underline [&[data-state=open]>svg]:text-primary">
-                  {letter}
-                </AccordionTrigger>
-                <AccordionContent className="pb-0">
-                  <SidebarMenu className="pl-4">
-                    {locations.map((location) => (
-                      <SidebarMenuItem key={location.code}>
-                        <SidebarMenuButton
-                          onClick={() => handleStateSelect(location)}
-                          isActive={activeState?.code === location.code}
-                          tooltip={{
-                            children: location.name,
-                            side: "right",
-                            align: "center",
-                          }}
-                          size="sm"
-                          className="h-7 justify-start font-normal"
-                        >
-                          {location.name}
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </AccordionContent>
-              </AccordionItem>
+              <div key={letter} className="relative">
+                <div className="sticky top-0 z-10 bg-sidebar pt-2">
+                    <p className="px-2 text-xs font-semibold tracking-wider text-sidebar-foreground/60 uppercase">{letter}</p>
+                </div>
+                <SidebarMenu className="ml-2 py-2">
+                  {locations.map((location) => (
+                    <SidebarMenuItem key={location.code}>
+                      <SidebarMenuButton
+                        onClick={() => handleStateSelect(location)}
+                        isActive={activeState?.code === location.code}
+                        tooltip={{
+                          children: location.name,
+                          side: "right",
+                          align: "center",
+                        }}
+                        size="sm"
+                        className="h-7 justify-start font-normal"
+                      >
+                        {location.name}
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </div>
             ))}
-          </Accordion>
+          </div>
         </SidebarGroupContent>
       </SidebarGroup>
     </>
