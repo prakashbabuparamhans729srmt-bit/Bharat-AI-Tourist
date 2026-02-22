@@ -96,6 +96,17 @@ export function MainLayout() {
     return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} />;
   };
 
+  const locationsByLetter = allLocations.reduce((acc, location) => {
+    const firstLetter = location.name.charAt(0).toUpperCase();
+    if (!acc[firstLetter]) {
+      acc[firstLetter] = [];
+    }
+    acc[firstLetter].push(location);
+    return acc;
+  }, {} as Record<string, State[]>);
+
+  const letters = Object.keys(locationsByLetter).sort();
+
   const NavMenu = () => (
     <>
       <SidebarMenu>
@@ -114,19 +125,26 @@ export function MainLayout() {
       <SidebarGroup>
         <SidebarGroupLabel>States &amp; UTs</SidebarGroupLabel>
         <SidebarGroupContent>
-          <SidebarMenu>
-            {allLocations.map((location) => (
-                <SidebarMenuItem key={location.code}>
-                <SidebarMenuButton
-                    onClick={() => handleStateSelect(location)}
-                    isActive={activeState?.code === location.code}
-                    tooltip={{ children: location.name, side: "right", align: "center" }}
-                >
-                    <span>{location.name}</span>
-                </SidebarMenuButton>
-                </SidebarMenuItem>
+            {letters.map(letter => (
+                <div key={letter}>
+                    <p className="px-2 py-1 text-xs font-semibold text-muted-foreground group-data-[collapsible=icon]:hidden">{letter}</p>
+                    <SidebarMenu>
+                    {locationsByLetter[letter].map((location) => (
+                        <SidebarMenuItem key={location.code}>
+                        <SidebarMenuButton
+                            onClick={() => handleStateSelect(location)}
+                            isActive={activeState?.code === location.code}
+                            tooltip={{ children: location.name, side: "right", align: "center" }}
+                            size="sm"
+                            className="h-7 font-normal"
+                        >
+                            <span>{location.name}</span>
+                        </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                    </SidebarMenu>
+                </div>
             ))}
-          </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
     </>
