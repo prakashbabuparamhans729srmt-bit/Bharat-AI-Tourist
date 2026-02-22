@@ -47,6 +47,7 @@ import StatePage from "@/components/features/state-page";
 import { Button } from "../ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { State, allLocations } from "@/lib/states-data";
+import FloatingChatbot from "../features/floating-chatbot";
 
 type Feature =
   | "ai-assistant"
@@ -217,6 +218,7 @@ export function MainLayout() {
           </SidebarInset>
         </div>
       </div>
+      <FloatingChatbot />
     </SidebarProvider>
   );
 }
