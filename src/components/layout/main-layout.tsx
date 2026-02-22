@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -13,7 +14,14 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import {
   Bot,
   Camera,
@@ -39,7 +47,7 @@ import DashboardHome from "@/components/features/dashboard-home";
 import StatePage from "@/components/features/state-page";
 import { Button } from "../ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { State, allLocations } from "@/lib/states-data";
+import { State, states, unionTerritories } from "@/lib/states-data";
 
 type Feature =
   | "ai-assistant"
@@ -95,7 +103,7 @@ export function MainLayout() {
     return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} />;
   };
 
-  const groupedLocations = allLocations.reduce((acc, location) => {
+  const groupedStates = states.reduce((acc, location) => {
     const firstLetter = location.name.charAt(0).toUpperCase();
     if (!acc[firstLetter]) {
       acc[firstLetter] = [];
@@ -103,6 +111,48 @@ export function MainLayout() {
     acc[firstLetter].push(location);
     return acc;
   }, {} as Record<string, State[]>);
+
+  const groupedUnionTerritories = unionTerritories.reduce((acc, location) => {
+    const firstLetter = location.name.charAt(0).toUpperCase();
+    if (!acc[firstLetter]) {
+      acc[firstLetter] = [];
+    }
+    acc[firstLetter].push(location);
+    return acc;
+  }, {} as Record<string, State[]>);
+
+  const LocationGroup = ({ locations }: { locations: Record<string, State[]> }) => (
+    <Accordion type="multiple" defaultValue={Object.keys(locations)} className="w-full">
+      {Object.entries(locations).map(([letter, items]) => (
+        <AccordionItem value={letter} key={letter} className="border-none">
+          <AccordionTrigger className="py-1.5 text-xs font-semibold tracking-wider text-sidebar-foreground/60 uppercase hover:no-underline">
+            {letter}
+          </AccordionTrigger>
+          <AccordionContent>
+            <SidebarMenu className="border-l border-sidebar-border ml-2.5 pl-3">
+              {items.map((location) => (
+                <SidebarMenuItem key={location.code}>
+                  <SidebarMenuButton
+                    onClick={() => handleStateSelect(location)}
+                    isActive={activeState?.code === location.code}
+                    tooltip={{
+                      children: location.name,
+                      side: "right",
+                      align: "center",
+                    }}
+                    size="sm"
+                    className="h-7 w-full justify-start font-normal"
+                  >
+                    {location.name}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
 
   const NavMenu = () => {
     return (
@@ -121,34 +171,18 @@ export function MainLayout() {
       </SidebarMenu>
       
       <SidebarGroup className="p-0">
-        <SidebarGroupLabel className="p-2">States &amp; UTs</SidebarGroupLabel>
+        <SidebarGroupLabel className="p-2">States of India</SidebarGroupLabel>
         <SidebarGroupContent className="px-2">
-          {Object.entries(groupedLocations).map(([letter, locations]) => (
-            <div key={letter} className="mb-2">
-              <div className="py-1.5 text-xs font-semibold tracking-wider text-sidebar-foreground/60 uppercase">
-                {letter}
-              </div>
-              <SidebarMenu className="border-l border-sidebar-border ml-1 pl-3">
-                {locations.map((location) => (
-                  <SidebarMenuItem key={location.code}>
-                    <SidebarMenuButton
-                      onClick={() => handleStateSelect(location)}
-                      isActive={activeState?.code === location.code}
-                      tooltip={{
-                        children: location.name,
-                        side: "right",
-                        align: "center",
-                      }}
-                      size="sm"
-                      className="h-7 w-full justify-start font-normal"
-                    >
-                      {location.name}
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </div>
-          ))}
+          <LocationGroup locations={groupedStates} />
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <SidebarSeparator />
+
+      <SidebarGroup className="p-0">
+        <SidebarGroupLabel className="p-2">Union Territories</SidebarGroupLabel>
+        <SidebarGroupContent className="px-2">
+          <LocationGroup locations={groupedUnionTerritories} />
         </SidebarGroupContent>
       </SidebarGroup>
     </>
