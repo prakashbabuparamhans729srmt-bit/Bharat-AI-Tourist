@@ -127,7 +127,7 @@ export function MainLayout() {
           <SidebarMenu>
             {Object.entries(groupedStates).map(([letter, states]) => (
                  <SidebarMenuItem key={letter}>
-                    <details className="group/details">
+                    <details className="group/details" open>
                         <summary className="flex cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0">
                             <span className="font-bold">{letter}</span> <span className="group-data-[collapsible=icon]:hidden">({states.length})</span>
                         </summary>
