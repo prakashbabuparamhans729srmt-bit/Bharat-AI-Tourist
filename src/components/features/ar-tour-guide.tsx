@@ -72,7 +72,7 @@ export default function ArTourGuide() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
-              className="mt-6 flex space-x-4"
+              className="mt-6 flex flex-wrap justify-center gap-4"
             >
               <Button variant="secondary" size="lg">
                 <Video className="mr-2 h-5 w-5" /> Watch Video

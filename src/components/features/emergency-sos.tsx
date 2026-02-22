@@ -64,7 +64,7 @@ export default function EmergencySos() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="relative flex h-48 w-48 items-center justify-center rounded-full bg-destructive/10"
+              className="relative flex h-40 w-40 items-center justify-center rounded-full bg-destructive/10 sm:h-48 sm:w-48"
             >
               <motion.div
                 animate={{
@@ -78,9 +78,9 @@ export default function EmergencySos() {
                 }}
                 className="absolute h-full w-full rounded-full bg-destructive/20"
               />
-              <button className="relative z-10 flex h-36 w-36 cursor-pointer items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg">
+              <button className="relative z-10 flex h-32 w-32 cursor-pointer items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg sm:h-36 sm:w-36">
                 <div className="text-center">
-                  <p className="text-4xl font-bold">SOS</p>
+                  <p className="text-3xl font-bold sm:text-4xl">SOS</p>
                   <p className="text-xs">PRESS & HOLD</p>
                 </div>
               </button>
