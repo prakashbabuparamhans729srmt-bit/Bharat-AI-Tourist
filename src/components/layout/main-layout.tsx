@@ -40,7 +40,7 @@ import DashboardHome from "@/components/features/dashboard-home";
 import StatePage from "@/components/features/state-page";
 import { Button } from "../ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { states, unionTerritories, State } from "@/lib/states-data";
+import { State, allLocations } from "@/lib/states-data";
 
 type Feature =
   | "ai-assistant"
@@ -60,16 +60,6 @@ const appFeatures = [
   { id: "eco-score", label: "Eco Score", icon: Leaf, component: <EcoTravelScore /> },
   { id: "emergency-sos", label: "SOS", icon: Siren, component: <EmergencySos /> },
 ];
-
-const groupedStates = states.reduce((acc, state) => {
-  const firstLetter = state.name.charAt(0).toUpperCase();
-  if (!acc[firstLetter]) {
-    acc[firstLetter] = [];
-  }
-  acc[firstLetter].push(state);
-  return acc;
-}, {} as Record<string, State[]>);
-
 
 export function MainLayout() {
   const [activeView, setActiveView] = useState<View>("dashboard");
@@ -122,50 +112,21 @@ export function MainLayout() {
       </SidebarMenu>
       
       <SidebarGroup>
-        <SidebarGroupLabel>States of India</SidebarGroupLabel>
+        <SidebarGroupLabel>States &amp; UTs</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
-            {Object.entries(groupedStates).map(([letter, states]) => (
-                 <SidebarMenuItem key={letter}>
-                    <details className="group/details" open>
-                        <summary className="flex cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0">
-                            <span className="font-bold">{letter}</span> <span className="group-data-[collapsible=icon]:hidden">({states.length})</span>
-                        </summary>
-                         <SidebarMenu className="ml-4 mt-1 border-l pl-4">
-                            {states.map((state) => (
-                            <SidebarMenuItem key={state.code}>
-                                <SidebarMenuButton
-                                onClick={() => handleStateSelect(state)}
-                                isActive={activeState?.code === state.code}
-                                >
-                                <span>{state.name}</span>
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
-                            ))}
-                        </SidebarMenu>
-                    </details>
-                 </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
-
-      <SidebarGroup>
-        <SidebarGroupLabel>Union Territories</SidebarGroupLabel>
-        <SidebarGroupContent>
-            <SidebarMenu>
-            {unionTerritories.map((ut) => (
-                <SidebarMenuItem key={ut.code}>
+            {allLocations.map((location) => (
+                <SidebarMenuItem key={location.code}>
                 <SidebarMenuButton
-                    onClick={() => handleStateSelect(ut)}
-                    isActive={activeState?.code === ut.code}
-                    tooltip={{ children: ut.name, side: "right", align: "center" }}
+                    onClick={() => handleStateSelect(location)}
+                    isActive={activeState?.code === location.code}
+                    tooltip={{ children: location.name, side: "right", align: "center" }}
                 >
-                    <span>{ut.name}</span>
+                    <span>{location.name}</span>
                 </SidebarMenuButton>
                 </SidebarMenuItem>
             ))}
-            </SidebarMenu>
+          </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
     </>
