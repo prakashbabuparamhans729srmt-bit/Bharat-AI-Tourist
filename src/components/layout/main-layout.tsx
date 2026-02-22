@@ -15,6 +15,12 @@ import {
   SidebarGroupContent,
 } from "@/components/ui/sidebar";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   Bot,
   Camera,
   Siren,
@@ -125,26 +131,40 @@ export function MainLayout() {
       <SidebarGroup>
         <SidebarGroupLabel>States &amp; UTs</SidebarGroupLabel>
         <SidebarGroupContent>
-            {letters.map(letter => (
-                <div key={letter}>
-                    <p className="px-2 py-1 text-xs font-semibold text-muted-foreground group-data-[collapsible=icon]:hidden">{letter}</p>
-                    <SidebarMenu>
+          <Accordion
+            type="multiple"
+            defaultValue={letters}
+            className="w-full"
+          >
+            {letters.map((letter) => (
+              <AccordionItem value={letter} key={letter} className="border-none">
+                <AccordionTrigger className="py-1 px-2 text-xs font-semibold text-sidebar-foreground/70 hover:no-underline justify-start group-data-[collapsible=icon]:hidden">
+                  <span>{letter}</span>
+                </AccordionTrigger>
+                <AccordionContent className="group-data-[collapsible=icon]:hidden">
+                  <SidebarMenu className="pl-3">
                     {locationsByLetter[letter].map((location) => (
-                        <SidebarMenuItem key={location.code}>
+                      <SidebarMenuItem key={location.code}>
                         <SidebarMenuButton
-                            onClick={() => handleStateSelect(location)}
-                            isActive={activeState?.code === location.code}
-                            tooltip={{ children: location.name, side: "right", align: "center" }}
-                            size="sm"
-                            className="h-7 font-normal"
+                          onClick={() => handleStateSelect(location)}
+                          isActive={activeState?.code === location.code}
+                          tooltip={{
+                            children: location.name,
+                            side: "right",
+                            align: "center",
+                          }}
+                          size="sm"
+                          className="h-7 font-normal"
                         >
-                            <span>{location.name}</span>
+                          <span>{location.name}</span>
                         </SidebarMenuButton>
-                        </SidebarMenuItem>
+                      </SidebarMenuItem>
                     ))}
-                    </SidebarMenu>
-                </div>
+                  </SidebarMenu>
+                </AccordionContent>
+              </AccordionItem>
             ))}
+          </Accordion>
         </SidebarGroupContent>
       </SidebarGroup>
     </>
