@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Input } from "@/components/ui/input";
 import { Bot, X, Send, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getChatbotResponse } from "@/lib/actions";
 
 export default function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,7 +18,7 @@ export default function FloatingChatbot() {
     setIsOpen(!isOpen);
     if (!isOpen) {
         // Reset chat when opening
-        setMessages([{ sender: 'bot', text: "Hello! How can I help you plan your trip in India today?" }]);
+        setMessages([{ sender: 'bot', text: "Hello! I am Bharat AI. How can I help you plan your trip in India today?" }]);
         setInputValue('');
     }
   };
@@ -31,11 +32,15 @@ export default function FloatingChatbot() {
     setInputValue('');
     setLoading(true);
 
-    // Simulate bot response
-    setTimeout(() => {
-        setMessages((prev) => [...prev, { sender: 'bot', text: `I am a simple bot and cannot fulfill this request right now. You said: "${userMessage.text}"` }]);
-        setLoading(false);
-    }, 1500);
+    try {
+      const response = await getChatbotResponse({ message: userMessage.text });
+      setMessages((prev) => [...prev, { sender: 'bot', text: response.response }]);
+    } catch (error) {
+      console.error(error);
+      setMessages((prev) => [...prev, { sender: 'bot', text: "Sorry, I'm having trouble connecting right now. Please try again later." }]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
