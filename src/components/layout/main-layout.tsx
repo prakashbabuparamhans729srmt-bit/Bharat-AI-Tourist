@@ -102,6 +102,15 @@ export function MainLayout() {
     return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} />;
   };
 
+  const groupedLocations = allLocations.reduce((acc, location) => {
+    const firstLetter = location.name.charAt(0).toUpperCase();
+    if (!acc[firstLetter]) {
+      acc[firstLetter] = [];
+    }
+    acc[firstLetter].push(location);
+    return acc;
+  }, {} as Record<string, State[]>);
+
   const NavMenu = () => (
     <>
       <SidebarMenu>
@@ -120,26 +129,40 @@ export function MainLayout() {
       <SidebarGroup>
         <SidebarGroupLabel>States &amp; UTs</SidebarGroupLabel>
         <SidebarGroupContent>
-          <SidebarMenu>
-            {allLocations.map((location) => (
-              <SidebarMenuItem key={location.code}>
-                <SidebarMenuButton
-                  onClick={() => handleStateSelect(location)}
-                  isActive={activeState?.code === location.code}
-                  tooltip={{
-                    children: location.name,
-                    side: "right",
-                    align: "center",
-                  }}
-                  size="sm"
-                  className="h-7 font-normal justify-start"
-                >
-                  <span className="w-6 shrink-0 text-sidebar-foreground/50">{location.name.charAt(0)}</span>
-                  <span>{location.name}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+          <Accordion
+            type="multiple"
+            defaultValue={Object.keys(groupedLocations)}
+            className="w-full"
+          >
+            {Object.entries(groupedLocations).map(([letter, locations]) => (
+              <AccordionItem value={letter} key={letter} className="border-none">
+                <AccordionTrigger className="px-2 py-1 text-xs font-medium hover:no-underline [&[data-state=open]>svg]:text-primary">
+                  {letter}
+                </AccordionTrigger>
+                <AccordionContent className="pb-0">
+                  <SidebarMenu className="pl-4">
+                    {locations.map((location) => (
+                      <SidebarMenuItem key={location.code}>
+                        <SidebarMenuButton
+                          onClick={() => handleStateSelect(location)}
+                          isActive={activeState?.code === location.code}
+                          tooltip={{
+                            children: location.name,
+                            side: "right",
+                            align: "center",
+                          }}
+                          size="sm"
+                          className="h-7 justify-start font-normal"
+                        >
+                          {location.name}
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </SidebarMenu>
+          </Accordion>
         </SidebarGroupContent>
       </SidebarGroup>
     </>
