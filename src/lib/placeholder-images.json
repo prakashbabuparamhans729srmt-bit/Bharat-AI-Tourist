@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-dashboard",
+      "description": "A beautiful landscape of India, possibly showing mountains and a river.",
+      "imageUrl": "https://images.unsplash.com/photo-1579531403068-8d6fd2b3f45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYSUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3NzE3NzMxNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "india landscape"
+    },
+    {
+      "id": "ar-qutub-minar",
+      "description": "A photo of Qutub Minar in Delhi.",
+      "imageUrl": "https://images.unsplash.com/photo-1694019908776-d5d5a8b713ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cXV0dWIlMjBtaW5hcnxlbnwwfHx8fDE3NzE3NzMxNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "qutub minar"
+    },
+    {
+      "id": "food-biryani",
+      "description": "A delicious-looking plate of Hyderabadi Biryani.",
+      "imageUrl": "https://images.unsplash.com/photo-1691171047439-4b39b58b4766?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoeWRlcmFiYWRpJTIwYmlyeWFuaXxlbnwwfHx8fDE3NzE3NjM4Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hyderabadi biryani"
+    },
+    {
+      "id": "monument-taj-mahal",
+      "description": "The iconic Taj Mahal in Agra.",
+      "imageUrl": "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0YWolMjBtYWhhbHxlbnwwfHx8fDE3NzE3NzMxNTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "taj mahal"
+    }
+  ]
 }
