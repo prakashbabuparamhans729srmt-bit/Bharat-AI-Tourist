@@ -1,8 +1,6 @@
 "use client";
 
 import { PageHeader } from "../page-header";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
   Card,
   CardContent,
@@ -14,11 +12,47 @@ import { Button } from "../ui/button";
 import { Video, Mic, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
-
-const arImage = PlaceHolderImages.find((img) => img.id === "ar-qutub-minar");
+import { useState, useEffect, useRef } from "react";
+import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
 export default function ArTourGuide() {
   const { toast } = useToast();
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        console.error("Camera API not available in this browser.");
+        setHasCameraPermission(false);
+        toast({
+          variant: "destructive",
+          title: "Camera Not Supported",
+          description: "Your browser does not support camera access.",
+        });
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error("Error accessing camera:", error);
+        setHasCameraPermission(false);
+        toast({
+          variant: "destructive",
+          title: "Camera Access Denied",
+          description: "Please enable camera permissions in your browser settings to use this feature.",
+        });
+      }
+    };
+
+    getCameraPermission();
+  }, [toast]);
+
 
   return (
     <div className="container mx-auto max-w-5xl px-0">
@@ -27,23 +61,25 @@ export default function ArTourGuide() {
         description="Point your camera at a monument to bring its history to life."
       />
       <Card className="overflow-hidden">
-        <div className="relative h-[70vh] w-full">
-          {arImage && (
-            <Image
-              src={arImage.imageUrl}
-              alt={arImage.description}
-              layout="fill"
-              objectFit="cover"
-              className="brightness-75"
-              data-ai-hint={arImage.imageHint}
-            />
-          )}
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
+        <div className="relative h-[70vh] w-full bg-black">
+          <video ref={videoRef} className="h-full w-full object-cover brightness-75" autoPlay muted playsInline />
+          
+          <div className="absolute inset-0 flex flex-col items-center justify-between p-4">
+            
+            {hasCameraPermission === false && (
+                <Alert variant="destructive" className="mt-4">
+                  <AlertTitle>Camera Access Required</AlertTitle>
+                  <AlertDescription>
+                    Please allow camera access to use this feature. You may need to refresh the page after granting permission.
+                  </AlertDescription>
+                </Alert>
+            )}
+
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2, type: "spring" }}
-              className="w-full max-w-sm"
+              className="w-full max-w-sm mt-auto mb-auto"
             >
               <Card className="bg-background/80 backdrop-blur-sm">
                 <CardHeader>
