@@ -13,10 +13,13 @@ import {
 import { Button } from "../ui/button";
 import { Video, Mic, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 
 const arImage = PlaceHolderImages.find((img) => img.id === "ar-qutub-minar");
 
 export default function ArTourGuide() {
+  const { toast } = useToast();
+
   return (
     <div className="container mx-auto max-w-5xl px-0">
       <PageHeader
@@ -74,13 +77,13 @@ export default function ArTourGuide() {
               transition={{ duration: 0.5, delay: 0.8 }}
               className="mt-6 flex flex-wrap justify-center gap-4"
             >
-              <Button variant="secondary" size="lg">
+              <Button variant="secondary" size="lg" onClick={() => toast({ title: "Coming Soon!", description: "Video guides will be available in a future update." })}>
                 <Video className="mr-2 h-5 w-5" /> Watch Video
               </Button>
-              <Button variant="secondary" size="lg">
+              <Button variant="secondary" size="lg" onClick={() => toast({ title: "Coming Soon!", description: "Audio guides will be available in a future update." })}>
                 <Mic className="mr-2 h-5 w-5" /> Audio Guide
               </Button>
-              <Button variant="secondary" size="lg">
+              <Button variant="secondary" size="lg" onClick={() => toast({ title: "Coming Soon!", description: "360° views will be available in a future update." })}>
                 <Share2 className="mr-2 h-5 w-5" /> 360° View
               </Button>
             </motion.div>

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "../ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 type Feature =
   | "dashboard"
@@ -91,6 +92,7 @@ export default function DashboardHome({
 }: {
   setActiveFeature: (feature: Feature | string) => void;
 }) {
+  const { toast } = useToast();
   return (
     <div className="space-y-12">
       <div className="relative h-64 w-full overflow-hidden rounded-lg md:h-80">
@@ -164,7 +166,7 @@ export default function DashboardHome({
                     <Image src={mapImage.imageUrl} alt={mapImage.description} fill className="object-cover" data-ai-hint={mapImage.imageHint}/>
                 </div>}
                 <CardContent className="p-4 text-center">
-                    <Button>Click on state to explore</Button>
+                    <Button onClick={() => toast({ title: "Coming Soon!", description: "The interactive map will be available in a future update." })}>Click on state to explore</Button>
                 </CardContent>
             </Card>
         </div>

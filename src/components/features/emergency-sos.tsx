@@ -17,6 +17,7 @@ import {
   Hospital,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 
 const features = [
   {
@@ -52,6 +53,7 @@ const features = [
 ];
 
 export default function EmergencySos() {
+  const { toast } = useToast();
   return (
     <div className="container mx-auto max-w-4xl px-0">
       <PageHeader
@@ -78,7 +80,10 @@ export default function EmergencySos() {
                 }}
                 className="absolute h-full w-full rounded-full bg-destructive/20"
               />
-              <button className="relative z-10 flex h-32 w-32 cursor-pointer items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg sm:h-36 sm:w-36">
+              <button
+                onClick={() => toast({ title: "SOS", description: "Press and hold for 3 seconds to activate." })}
+                className="relative z-10 flex h-32 w-32 cursor-pointer items-center justify-center rounded-full bg-destructive text-destructive-foreground shadow-lg sm:h-36 sm:w-36"
+              >
                 <div className="text-center">
                   <p className="text-3xl font-bold sm:text-4xl">SOS</p>
                   <p className="text-xs">PRESS & HOLD</p>
