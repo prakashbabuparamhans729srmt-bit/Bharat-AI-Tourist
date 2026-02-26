@@ -28,6 +28,8 @@ import {
   Palette,
   Castle,
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "../ui/button";
 
 const leaderboard = [
   { rank: "🥇", name: "Raj Sharma", states: 15, points: 15200 },
@@ -38,12 +40,12 @@ const leaderboard = [
 ];
 
 const badges = [
-  { icon: Mountain, name: "Himalayan Explorer", color: "text-blue-500" },
-  { icon: Waves, name: "Beach Lover", color: "text-cyan-500" },
-  { icon: Castle, name: "Fort Conqueror", color: "text-amber-600" },
-  { icon: Palette, name: "Art Aficionado", color: "text-purple-500" },
-  { icon: Trophy, name: "North East Explorer", color: "text-green-500" },
-  { icon: Award, name: "Temple Runner", color: "text-red-500" },
+  { icon: Mountain, name: "Himalayan Explorer", color: "text-chart-1", description: "Awarded for visiting 3 Himalayan states." },
+  { icon: Waves, name: "Beach Lover", color: "text-chart-2", description: "Awarded for visiting 5 different beaches." },
+  { icon: Castle, name: "Fort Conqueror", color: "text-chart-3", description: "Awarded for visiting 10 historical forts." },
+  { icon: Palette, name: "Art Aficionado", color: "text-chart-4", description: "Awarded for visiting 5 art galleries or museums." },
+  { icon: Trophy, name: "N.E. Explorer", color: "text-chart-5", description: "Awarded for visiting all 'Seven Sisters' states." },
+  { icon: Award, name: "Temple Runner", color: "text-destructive", description: "Awarded for visiting 20 temples." },
 ];
 
 const challenges = [
@@ -65,6 +67,8 @@ const challenges = [
 ];
 
 export default function BharatQuest() {
+  const { toast } = useToast();
+
   return (
     <div className="container mx-auto max-w-6xl px-0">
       <PageHeader
@@ -119,18 +123,20 @@ export default function BharatQuest() {
               <CardTitle className="font-headline">Your Badge Collection</CardTitle>
               <CardDescription>
                 Collect badges by completing challenges and exploring new
-                places.
+                places. Click a badge to see its details.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
               {badges.map((badge, index) => (
-                <div
+                <Button
                   key={index}
-                  className="flex flex-col items-center justify-center space-y-2 rounded-lg border p-4 text-center transition-all hover:shadow-md"
+                  variant="outline"
+                  className="h-auto flex-col items-center justify-center space-y-2 p-4 text-center transition-all hover:shadow-md"
+                  onClick={() => toast({ title: badge.name, description: badge.description })}
                 >
                   <badge.icon className={`h-12 w-12 ${badge.color}`} />
-                  <p className="font-semibold">{badge.name}</p>
-                </div>
+                  <p className="font-semibold text-card-foreground">{badge.name}</p>
+                </Button>
               ))}
             </CardContent>
           </Card>
