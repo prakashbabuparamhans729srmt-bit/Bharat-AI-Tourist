@@ -168,6 +168,32 @@ export function MainLayout() {
       </SidebarMenu>
 
       <SidebarSeparator />
+
+      <SidebarGroup>
+        <SidebarGroupLabel>Features</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {appFeatures.map((feature) => (
+              <SidebarMenuItem key={feature.id}>
+                <SidebarMenuButton
+                  onClick={() => handleFeatureSelect(feature.id)}
+                  isActive={activeView === feature.id}
+                  tooltip={{
+                    children: feature.label,
+                    side: "right",
+                    align: "center",
+                  }}
+                >
+                  <feature.icon />
+                  <span>{feature.label}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <SidebarSeparator />
       
       <SidebarGroup className="p-0">
         <SidebarGroupLabel className="p-2">Explore India (A-Z)</SidebarGroupLabel>
