@@ -15,7 +15,7 @@ import { PageHeader } from "../page-header";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Upload, Landmark, UtensilsCrossed, Sparkles } from "lucide-react";
+import { Loader2, Upload, Landmark, UtensilsCrossed, Sparkles, MapPin } from "lucide-react";
 import { identifyFoodDishAction, identifyMonumentAction } from "@/lib/actions";
 import { FoodDishIdentifierOutput } from "@/ai/flows/food-dish-identifier-flow";
 import { MonumentIdentifierOutput } from "@/ai/flows/monument-identifier-flow";
@@ -125,14 +125,37 @@ export default function ImageRecognition() {
     if (activeTab === "food" && foodResult) {
       return (
         <div className="space-y-4">
-          <h3 className="font-headline text-2xl font-bold">{foodResult.dishName}</h3>
-          <p className="text-muted-foreground">{foodResult.description}</p>
-          <h4 className="font-headline text-lg font-semibold">Where to try</h4>
-          <ul className="list-disc space-y-2 pl-5">
-            {foodResult.suggestedPlaces.map((place, index) => (
-              <li key={index}>{place}</li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-3">
+            <UtensilsCrossed className="h-8 w-8 text-primary" />
+            <h3 className="font-headline text-2xl font-bold">
+              {foodResult.dishName}
+            </h3>
+          </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Description</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">{foodResult.description}</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Suggested Places</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {foodResult.suggestedPlaces.map((place, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" />
+                    <span>{place}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
         </div>
       );
     }
