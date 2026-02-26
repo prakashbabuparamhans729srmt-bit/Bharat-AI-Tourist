@@ -23,6 +23,7 @@ import {
 import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { State, allLocations } from "@/lib/states-data";
 
 type Feature =
   | "dashboard"
@@ -89,10 +90,37 @@ const travelUpdates = [
 
 export default function DashboardHome({
   setActiveFeature,
+  onStateSelect,
 }: {
   setActiveFeature: (feature: Feature | string) => void;
+  onStateSelect: (state: State) => void;
 }) {
   const { toast } = useToast();
+
+  const handleDestinationClick = (destinationId: string) => {
+    let stateCode = "";
+    switch (destinationId) {
+      case "dest-taj-mahal":
+        stateCode = "UP"; // Uttar Pradesh
+        break;
+      case "dest-kerala":
+        stateCode = "KL"; // Kerala
+        break;
+      case "dest-goa":
+        stateCode = "GA"; // Goa
+        break;
+      case "dest-manali":
+        stateCode = "HP"; // Himachal Pradesh
+        break;
+    }
+    if (stateCode) {
+      const state = allLocations.find((s) => s.code === stateCode);
+      if (state) {
+        onStateSelect(state);
+      }
+    }
+  };
+
   return (
     <div className="space-y-12">
       <div className="relative h-64 w-full overflow-hidden rounded-lg md:h-80">
@@ -127,7 +155,10 @@ export default function DashboardHome({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <Card className="group h-full cursor-pointer overflow-hidden transition-all hover:shadow-xl">
+              <Card 
+                className="group h-full cursor-pointer overflow-hidden transition-all hover:shadow-xl"
+                onClick={() => handleDestinationClick(dest!.id)}
+              >
                 <div className="relative h-40 w-full">
                   <Image src={dest!.imageUrl} alt={dest!.description} fill className="object-cover transition-transform group-hover:scale-105" data-ai-hint={dest!.imageHint} />
                 </div>

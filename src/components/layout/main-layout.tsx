@@ -100,13 +100,13 @@ export function MainLayout() {
 
   const renderView = () => {
     if (activeView === 'dashboard') {
-      return <DashboardHome setActiveFeature={handleFeatureSelect} />;
+      return <DashboardHome setActiveFeature={handleFeatureSelect} onStateSelect={handleStateSelect} />;
     }
     if (activeView === 'state' && activeState) {
       return <StatePage state={activeState} onBack={handleHomeSelect} />;
     }
     const feature = appFeatures.find(f => f.id === activeView);
-    return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} />;
+    return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} onStateSelect={handleStateSelect} />;
   };
 
   const groupedLocations = allLocations.reduce((acc, location) => {
