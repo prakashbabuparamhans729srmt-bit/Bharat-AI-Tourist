@@ -48,6 +48,9 @@ import { Button } from "../ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { State, allLocations } from "@/lib/states-data";
 import FloatingChatbot from "../features/floating-chatbot";
+import { motion, AnimatePresence } from "framer-motion";
+import { Input } from "../ui/input";
+import { useToast } from "@/hooks/use-toast";
 
 type Feature =
   | "ai-assistant"
@@ -73,6 +76,9 @@ export function MainLayout() {
   const [activeState, setActiveState] = useState<State | null>(null);
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSearchVisible, setIsSearchVisible] = useState(false);
+  const { toast } = useToast();
+
 
   const handleStateSelect = (state: State) => {
     setActiveState(state);
@@ -187,11 +193,30 @@ export function MainLayout() {
           <span> DARSHAN</span>
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon"><Search /></Button>
-        <Button variant="ghost" size="icon"><Mic /></Button>
-        <Button variant="ghost" size="icon"><Globe /></Button>
-        <Button variant="ghost" size="icon"><User /></Button>
+      <div className="flex flex-1 items-center justify-end gap-2">
+        <AnimatePresence>
+          {isSearchVisible && !isMobile && (
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: '16rem', opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden"
+            >
+              <Input placeholder="Search for places..." className="w-64" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <Button variant="ghost" size="icon" onClick={() => {
+            if (isMobile) {
+                toast({ title: "Search", description: "Search is available on desktop." });
+            } else {
+                setIsSearchVisible(p => !p);
+            }
+        }}><Search /></Button>
+        <Button variant="ghost" size="icon" onClick={() => toast({ title: "Coming Soon!", description: "Voice search will be available in a future update." })}><Mic /></Button>
+        <Button variant="ghost" size="icon" onClick={() => toast({ title: "Coming Soon!", description: "Language selection will be available in a future update." })}><Globe /></Button>
+        <Button variant="ghost" size="icon" onClick={() => toast({ title: "Coming Soon!", description: "User profiles will be available in a future update." })}><User /></Button>
       </div>
     </>
   )
