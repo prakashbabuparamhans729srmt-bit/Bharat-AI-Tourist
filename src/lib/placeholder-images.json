@@ -53,6 +53,36 @@
       "description": "Manali Mountains",
       "imageUrl": "https://images.unsplash.com/photo-1616190419143-3c5809516d00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW5hbGklMjBtb3VudGFpbnN8ZW58MHx8fHwxNzcxODQ1ODMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "manali mountains"
+    },
+    {
+      "id": "kl-hero",
+      "description": "Lush green tea plantations in Munnar, Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1613661841624-912b70e0f3f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzcyMjYzMTgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala landscape"
+    },
+    {
+      "id": "kerala-attraction-alleppey",
+      "description": "Houseboat on Alleppey backwaters",
+      "imageUrl": "https://images.unsplash.com/photo-1593655833449-3928e367853b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbGxlcHBleSUyMGJhY2t3YXRlcnN8ZW58MHx8fHwxNzcyMjYzMjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "alleppey backwaters"
+    },
+    {
+      "id": "kerala-attraction-munnar",
+      "description": "Munnar tea gardens",
+      "imageUrl": "https://images.unsplash.com/photo-1594498397245-0371a5c689d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdW5uYXIlMjB0ZWElMjBnYXJkZW5zfGVufDB8fHx8MTc3MjI2MzIyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "munnar tea"
+    },
+    {
+      "id": "kerala-attraction-periyar",
+      "description": "Elephant in Periyar wildlife sanctuary",
+      "imageUrl": "https://images.unsplash.com/photo-1581451523971-554c6b8c4c7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJpeWFyJTIwd2lsZGxpZmV8ZW58MHx8fHwxNzcyMjYzMjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "periyar wildlife"
+    },
+    {
+      "id": "kerala-attraction-varkala",
+      "description": "Varkala cliff beach",
+      "imageUrl": "https://images.unsplash.com/photo-1628859942224-63328e385e07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2YXJrYWxhJTIwYmVhY2h8ZW58MHx8fHwxNzcyMjYzMjYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "varkala beach"
     }
   ]
 }

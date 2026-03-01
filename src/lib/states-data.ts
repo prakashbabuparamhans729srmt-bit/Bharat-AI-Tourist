@@ -2,6 +2,7 @@ export type State = {
     name: string;
     code: string;
     tagline?: string;
+    districts?: string[];
 };
 
 export const states: State[] = [
@@ -16,7 +17,16 @@ export const states: State[] = [
   { name: "Himachal Pradesh", code: "HP" },
   { name: "Jharkhand", code: "JH" },
   { name: "Karnataka", code: "KA" },
-  { name: "Kerala", code: "KL", tagline: "God's Own Country" },
+  { 
+    name: "Kerala", 
+    code: "KL", 
+    tagline: "God's Own Country",
+    districts: [
+        "Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", 
+        "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", 
+        "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"
+    ]
+  },
   { name: "Madhya Pradesh", code: "MP" },
   { name: "Maharashtra", code: "MH" },
   { name: "Manipur", code: "MN" },
@@ -47,3 +57,5 @@ export const unionTerritories: State[] = [
 ];
 
 export const allLocations = [...states, ...unionTerritories].sort((a, b) => a.name.localeCompare(b.name));
+
+    
