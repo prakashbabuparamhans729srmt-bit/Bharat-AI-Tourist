@@ -153,10 +153,11 @@ export default function DashboardHome({
               key={dest!.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ type: 'spring', damping: 15, stiffness: 150, delay: index * 0.1 }}
+              whileHover={{ y: -8 }}
             >
               <Card 
-                className="group h-full cursor-pointer overflow-hidden transition-all hover:shadow-xl"
+                className="group h-full cursor-pointer overflow-hidden hover:shadow-xl"
                 onClick={() => handleDestinationClick(dest!.id)}
               >
                 <div className="relative h-40 w-full">

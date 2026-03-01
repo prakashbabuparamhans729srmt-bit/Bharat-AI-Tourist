@@ -15,6 +15,7 @@ import {
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
   
 
 interface StatePageProps {
@@ -97,27 +98,35 @@ export default function StatePage({ state, onBack }: StatePageProps) {
             <section>
                 <h2 className="font-headline text-3xl font-bold mb-6">Top Sights & Attractions</h2>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {stateAttractions.map(attraction => {
+                    {stateAttractions.map((attraction, index) => {
                         const img = PlaceHolderImages.find(p => p.id === attraction.id);
                         return (
-                            <Card key={attraction.id} className="group overflow-hidden transition-all hover:shadow-xl">
-                                {img && <div className="relative h-40 w-full">
-                                    <Image src={img.imageUrl} alt={img.description} fill className="object-cover transition-transform group-hover:scale-105" data-ai-hint={img.imageHint} />
-                                </div>}
-                                <CardHeader>
-                                    <CardTitle className="font-headline">{attraction.name}</CardTitle>
-                                    <CardDescription>{attraction.description}</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="flex items-center text-sm text-muted-foreground gap-1">
-                                        <Star className="w-4 h-4 text-amber-400 fill-amber-400" /> 
-                                        <span>{attraction.rating}</span>
-                                    </div>
-                                </CardContent>
-                                <CardFooter>
-                                    <Button variant="link" className="p-0" onClick={() => toast({title: "Coming Soon!", description: `Detailed page for ${attraction.name} is coming soon.`})}>View Details →</Button>
-                                </CardFooter>
-                            </Card>
+                            <motion.div
+                                key={attraction.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ type: 'spring', damping: 15, stiffness: 150, delay: index * 0.1 }}
+                                whileHover={{ y: -8 }}
+                                >
+                                <Card className="group h-full overflow-hidden hover:shadow-xl">
+                                    {img && <div className="relative h-40 w-full">
+                                        <Image src={img.imageUrl} alt={img.description} fill className="object-cover transition-transform group-hover:scale-105" data-ai-hint={img.imageHint} />
+                                    </div>}
+                                    <CardHeader>
+                                        <CardTitle className="font-headline">{attraction.name}</CardTitle>
+                                        <CardDescription>{attraction.description}</CardDescription>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="flex items-center text-sm text-muted-foreground gap-1">
+                                            <Star className="w-4 h-4 text-amber-400 fill-amber-400" /> 
+                                            <span>{attraction.rating}</span>
+                                        </div>
+                                    </CardContent>
+                                    <CardFooter>
+                                        <Button variant="link" className="p-0" onClick={() => toast({title: "Coming Soon!", description: `Detailed page for ${attraction.name} is coming soon.`})}>View Details →</Button>
+                                    </CardFooter>
+                                </Card>
+                            </motion.div>
                         )
                     })}
                 </div>
