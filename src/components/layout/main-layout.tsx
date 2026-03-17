@@ -77,6 +77,7 @@ export function MainLayout() {
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSearchVisible, setIsSearchVisible] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 
 
@@ -109,7 +110,11 @@ export function MainLayout() {
     return feature ? feature.component : <DashboardHome setActiveFeature={handleFeatureSelect} onStateSelect={handleStateSelect} />;
   };
 
-  const groupedLocations = allLocations.reduce((acc, location) => {
+  const filteredLocations = allLocations.filter(location =>
+    location.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const groupedLocations = filteredLocations.reduce((acc, location) => {
     const firstLetter = location.name.charAt(0).toUpperCase();
     if (!acc[firstLetter]) {
       acc[firstLetter] = [];
@@ -119,7 +124,7 @@ export function MainLayout() {
   }, {} as Record<string, State[]>);
 
   const LocationGroup = ({ locations }: { locations: Record<string, State[]> }) => (
-    <Accordion type="multiple" defaultValue={Object.keys(locations)} className="w-full">
+    <Accordion type="multiple" defaultValue={Object.keys(locations)} className="w-full" key={searchQuery}>
       {Object.entries(locations).sort(([a], [b]) => a.localeCompare(b)).map(([letter, items]) => (
         <AccordionItem value={letter} key={letter} className="border-none">
           <AccordionTrigger className="w-full justify-between px-2 py-1.5 text-xs font-semibold tracking-wider text-sidebar-foreground/80 uppercase hover:no-underline">
@@ -229,7 +234,12 @@ export function MainLayout() {
               transition={{ duration: 0.3 }}
               className="overflow-hidden"
             >
-              <Input placeholder="Search for places..." className="w-64" />
+              <Input
+                placeholder="Search for states or UTs..."
+                className="w-64"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+              />
             </motion.div>
           )}
         </AnimatePresence>
@@ -238,6 +248,7 @@ export function MainLayout() {
                 toast({ title: "Search", description: "Search is available on desktop." });
             } else {
                 setIsSearchVisible(p => !p);
+                if (isSearchVisible) setSearchQuery("");
             }
         }}><Search /></Button>
         <Button variant="ghost" size="icon" onClick={() => toast({ title: "Coming Soon!", description: "Voice search will be available in a future update." })}><Mic /></Button>

@@ -4,21 +4,23 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Bot, X, Send, Loader2 } from "lucide-react";
+import { Bot, X, Send, Loader2, Mic } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getChatbotResponse } from "@/lib/actions";
+import { useToast } from "@/hooks/use-toast";
 
 export default function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ sender: 'user' | 'bot'; text: string }[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
     if (!isOpen) {
         // Reset chat when opening
-        setMessages([{ sender: 'bot', text: "Hello! I am Bharat AI. How can I help you plan your trip in India today?" }]);
+        setMessages([{ sender: 'bot', text: "Hello! I am Bharat AI. How can I help you explore India or tell you about this app's features?" }]);
         setInputValue('');
     }
   };
@@ -113,6 +115,15 @@ export default function FloatingChatbot() {
                     autoFocus
                     disabled={loading}
                   />
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => toast({ title: "Coming Soon!", description: "Voice input will be available in a future update." })}
+                    disabled={loading}
+                  >
+                    <Mic className="h-4 w-4" />
+                  </Button>
                   <Button type="submit" size="icon" disabled={loading}>
                     <Send className="h-4 w-4" />
                   </Button>
